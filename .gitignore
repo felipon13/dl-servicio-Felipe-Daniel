@@ -221,3 +221,32 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==========================================
+# Reglas del proyecto DL - Vision (Residuos)
+# ==========================================
+
+# Datasets completos y archivos comprimidos (NO subir al repo)
+data/
+dataset/
+datasets/
+*.zip
+*.rar
+*.tar.gz
+
+# Modelos baseline pesados (deja libres *.tflite y *.onnx para la semana 2)
+*.h5
+*.keras
+saved_model/
+
+# Seguridad adicional: llaves AWS (.pem), tokens y carpetas de secretos
+.env.*
+*.pem
+*.key
+kaggle.json
+credentials.json
+secrets/
+
+# Carpeta de logs locales y configuracion personal de VS Code
+logs/
+.vscode/
