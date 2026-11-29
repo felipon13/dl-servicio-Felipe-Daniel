@@ -59,4 +59,46 @@ dl-servicio-Felipe-Daniel/
 
 ## 4. Optimización y Servicio de Inferencia (Semana 2 — En desarrollo)
 
-Para reducir la
+Para reducir la latencia p95 por debajo de 300 ms y disminuir el consumo de RAM, el modelo baseline será convertido a **TensorFlow Lite (TFLite)** con cuantización post-entrenamiento (**INT8**) y expuesto mediante **FastAPI** dentro de un contenedor **Docker**.
+
+### Ejecución en Modo Local (Docker)
+
+*(Instrucciones preparadas para la entrega final una vez integrados `Dockerfile` y `app/main.py`)*
+
+```bash
+# 1. Construir la imagen Docker
+docker build -t dl-servicio-residuos .
+
+# 2. Ejecutar el contenedor exponiendo el puerto 8000
+docker run -d -p 8000:8000 --name api-residuos dl-servicio-residuos
+
+# 3. Verificar el estado del servicio
+curl http://localhost:8000/health
+```
+
+### Ejemplo de Consulta a `/predict`
+
+```bash
+curl -X POST "http://localhost:8000/predict" \
+  -H "accept: application/json" \
+  -H "Content-Type: multipart/form-data" \
+  -F "file=@imagen_prueba.jpg"
+```
+
+---
+
+## 5. Integración Continua (GitHub Actions)
+
+Cada `push` o `pull request` a la rama `main` ejecutará automáticamente el flujo definido en `.github/workflows/ci.yml`:
+
+1. **Linting** de código Python (`ruff` / `flake8`).
+2. **Pruebas unitarias** de la API (`pytest tests/test_api.py` sobre `/health` y `/predict`).
+3. **Prueba de calidad del modelo** (`pytest tests/test_model_quality.py`, verificando umbral mínimo ≥ 85%).
+4. **Construcción de imagen Docker** (`docker build`).
+
+---
+
+## 6. Seguridad y Declaración
+
+- El repositorio no almacena credenciales, llaves privadas (`.pem`, `.env`) ni datasets completos (protegido mediante `.gitignore`).
+- Proyecto académico desarrollado para la asignatura Machine Learning (TIEL26) — INACAP.
