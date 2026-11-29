@@ -3,7 +3,7 @@
 Prototipo de servicio de inferencia basado en Deep Learning para clasificar imágenes de residuos sólidos en tres categorías operativas (**orgánicos**, **inorgánicos** y **reciclables**), desarrollado para la asignatura **Machine Learning (TIEL26)** en INACAP.
 
 **Equipo de trabajo:**
-- Felipe [Apellido]
+- Felipe Araya
 - Daniel [Apellido]
 
 ---
