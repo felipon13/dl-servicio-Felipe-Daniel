@@ -4,7 +4,7 @@ Prototipo de servicio de inferencia basado en Deep Learning para clasificar imá
 
 **Equipo de trabajo:**
 - Felipe Araya
-- Daniel [Apellido]
+- Daniel Angel
 
 ---
 
