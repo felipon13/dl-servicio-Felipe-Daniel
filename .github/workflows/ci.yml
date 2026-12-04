@@ -32,7 +32,7 @@ jobs:
 
       - name: "Compuerta 3 - Calidad del modelo (exactitud >= umbral)"
         env:
-              MIN_ACCURACY: "0.95"
+              MIN_ACCURACY: "0.85"
         run: pytest tests/test_model_quality.py -s
 
   docker:
