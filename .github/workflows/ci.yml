@@ -1,0 +1,60 @@
+name: CI - servicio de clasificacion de residuos
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:   # permite ejecutarlo a mano desde la pestana Actions
+
+jobs:
+  calidad:
+    name: Lint + pruebas + validacion del modelo
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements-dev.txt
+
+      - name: "Compuerta 1 - Lint (ruff)"
+        run: ruff check app tests scripts
+
+      - name: "Compuerta 2 - Pruebas unitarias de la API (/health y /predict)"
+        run: pytest tests/test_api.py
+
+      - name: "Compuerta 3 - Calidad del modelo (exactitud >= umbral)"
+        env:
+          MIN_ACCURACY: "0.85"
+        run: pytest tests/test_model_quality.py -s
+
+  docker:
+    name: Construccion y prueba de la imagen Docker
+    needs: calidad          # solo se construye si las 3 compuertas anteriores pasaron
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "Compuerta 4 - Build de la imagen"
+        run: docker build -t dl-servicio:${{ github.sha }} .
+
+      - name: Prueba de humo del contenedor
+        run: |
+          docker run -d --name api -p 8000:8000 dl-servicio:${{ github.sha }}
+          for i in $(seq 1 20); do curl -sf localhost:8000/health && break; sleep 1; done
+          IMG=$(find tests/sample_data/organicos -type f | head -n 1)
+          curl -sf -X POST localhost:8000/predict -F "file=@${IMG};type=image/jpeg"
+          echo
+          docker logs api
+          docker images dl-servicio --format "Tamano de la imagen: {{.Size}}"
+
+      - name: Detener el contenedor
+        if: always()
+        run: docker rm -f api || true
