@@ -1,0 +1,8 @@
+# Configuracion del linter (usada en CI)
+line-length = 120
+target-version = "py311"
+extend-exclude = ["notebooks", "*.ipynb"]
+
+[lint]
+select = ["E", "F", "W"]  # errores de estilo, errores logicos (pyflakes) y advertencias
+ignore = ["E501"]         # largo de linea: no bloquea el pipeline (comandos de ejemplo en docstrings)
