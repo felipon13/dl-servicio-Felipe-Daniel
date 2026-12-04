@@ -1,0 +1,13 @@
+{
+  "modelo": "model_dynamic.tflite",
+  "accuracy": 0.9196675900277008,
+  "f1_macro": 0.9188955746577522,
+  "n_test": 722,
+  "size_mb": 2.423828125,
+  "p50_ms": 28.679474000000482,
+  "p95_ms": 34.07163664986683,
+  "throughput_rps": 33.5168027586895,
+  "ram_mb": 126.375,
+  "cold_start_ms": 66.77112099987426,
+  "hardware": "x86_64 · 2 vCPU · 12.7 GB RAM · threads=2"
+}

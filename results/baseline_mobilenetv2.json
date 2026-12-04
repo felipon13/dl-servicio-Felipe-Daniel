@@ -1,0 +1,13 @@
+{
+  "modelo": "baseline_mobilenetv2.keras",
+  "accuracy": 0.9182825484764543,
+  "f1_macro": 0.916716238286377,
+  "n_test": 722,
+  "size_mb": 9.221277236938477,
+  "p50_ms": 255.5994639999426,
+  "p95_ms": 386.2839920001875,
+  "throughput_rps": 3.528465943137359,
+  "ram_mb": 1048.4140625,
+  "cold_start_ms": 9249.205017999884,
+  "hardware": "x86_64 · 2 vCPU · 12.7 GB RAM · threads=2"
+}
