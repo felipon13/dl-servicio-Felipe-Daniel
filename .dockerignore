@@ -1,0 +1,13 @@
+.git
+.github
+notebooks
+tests
+results
+scripts
+logs
+*.ipynb
+*.keras
+*.log
+**/__pycache__
+.pytest_cache
+.env
