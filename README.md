@@ -1,6 +1,6 @@
 # Del Modelo al Servicio: Clasificación de Residuos (TIEL26)
 
-[!\[CI](https://github.com/felipon13/dl-servicio-Felipe-Daniel/actions/workflows/ci.yml/badge.svg)](https://github.com/felipon13/dl-servicio-Felipe-Daniel/actions/workflows/ci.yml)
+![CI](https://github.com/felipon13/dl-servicio-Felipe-Daniel/actions/workflows/ci.yml/badge.svg)
 
 Servicio de inferencia que clasifica imágenes de residuos en **3 clases**: `inorganicos`, `organicos` y `reciclables`.
 MobileNetV2 (transfer learning) optimizado a **TensorFlow Lite FP16**, servido con **FastAPI** en un contenedor **Docker**,
